@@ -246,13 +246,15 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            font-size: 24px;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1;
             color: #111;
             background: #fff;
-            border: 1px solid #111;
+            border: 3px solid #111;
             border-radius: 50%;
-            width: 36px;
-            height: 36px;
+            width: 48px;
+            height: 48px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -260,10 +262,15 @@
             z-index: 10;
             transition: all .2s;
             padding: 0;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.45);
         }
-        .closer-btn:hover {
-            background: #eee;
+        .closer-btn:hover,
+        .closer-btn:focus-visible {
+            background: #e60023;
+            color: #fff;
+            border-color: #fff;
             transform: scale(1.1);
+            outline: none;
         }
 
         @media (max-width: 768px) {
@@ -1179,7 +1186,7 @@
     <!-- Modal -->
     <div id="popup-modal" class="modal">
         <div class="carder">
-            <button class="closer-btn" onclick="closeModal()">&times;</button>
+            <button class="closer-btn" onclick="closeModal()" aria-label="Close donation popup">&times;</button>
             <div class="carder-content">
                 <h1>$100</h1>
                 <p>Sponsors <u>One</u> Child<br>for a Year!</p>
